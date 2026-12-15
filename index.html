@@ -857,6 +857,28 @@ html[dir="rtl"] .fin-ico.out svg{transform:scaleX(-1)}
 .more-tile svg{width:21px;height:21px;color:var(--primary)}
 .more-tile.active{background:var(--primary-soft);border-color:transparent}
 
+
+/* ---------- journal lock ---------- */
+.jrlock{max-width:360px;margin:6px auto;padding:22px 18px 18px;text-align:center}
+.jrlock .jricon{width:48px;height:48px;margin:0 auto 10px;border-radius:16px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
+.jrlock .jricon svg{width:22px;height:22px}
+.jrlock h3{font-size:16.5px;margin-bottom:5px}
+.jrlock .jrsub{font-size:12.5px;color:var(--text-2);margin-bottom:16px}
+.pindots{display:flex;justify-content:center;gap:12px;margin:4px 0 16px}
+.pindots i{width:13px;height:13px;border-radius:50%;border:1.6px solid var(--line-2);background:transparent;transition:background .15s,border-color .15s}
+.pindots i.on{background:var(--primary);border-color:var(--primary)}
+.pinkeys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:274px;margin:0 auto}
+.pinkey{height:54px;border-radius:17px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-family:var(--font-display);font-size:21px;font-weight:600;display:grid;place-items:center;transition:transform .08s,background .15s}
+.pinkey:active{transform:scale(.955);background:var(--primary-soft)}
+.pinkey.del{background:transparent;border-color:transparent;color:var(--text-2)}
+.pinkey.del svg{width:20px;height:20px}
+.jrerr{color:var(--danger);font-size:12.5px;font-weight:700;text-align:center;margin:0 0 10px}
+.jrnote{font-size:11.5px;line-height:1.7;color:var(--text-3);margin-top:14px}
+.jrrec{font-family:var(--font-display);font-size:24px;letter-spacing:.2em;text-align:center;padding:14px 10px;border-radius:14px;background:var(--gold-soft);color:var(--gold);margin:12px 0 4px;direction:ltr}
+.jrmini{display:flex;align-items:center;gap:11px;padding:13px;border-radius:var(--r-md);background:var(--surface-2);cursor:pointer;text-align:start}
+.jrmini svg{width:19px;height:19px;color:var(--primary);flex:0 0 auto}
+.jrmini b{display:block;font-size:13.5px}
+.jrmini span{display:block;font-size:11.5px;color:var(--text-2);margin-top:2px}
 </style>
 </head>
 <body>
@@ -891,6 +913,7 @@ html[dir="rtl"] .fin-ico.out svg{transform:scaleX(-1)}
 
 /* ---------- icons ---------- */
 var ICONS = {
+  lock: '<rect x="4.6" y="10.4" width="14.8" height="9.6" rx="2.6"/><path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4"/><path d="M12 14.2v2"/>',
   home: '<path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.6V20h13V9.6"/><path d="M9.8 20v-5.6h4.4V20"/>',
   tasks: '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 12.2l2.6 2.6L16.4 9"/>',
   journal: '<path d="M4.5 4.6A2.1 2.1 0 0 1 6.6 2.5H19v19H6.6a2.1 2.1 0 0 1-2.1-2.1z"/><path d="M4.5 17.4h14.5"/><path d="M8.6 7.4h6.6"/>',
@@ -1173,7 +1196,32 @@ var DICT = {
     'empty.addTask': 'أضيفي مهمة',
     'misc.today': 'النهاردة', 'misc.tomorrow': 'بكرة', 'misc.yesterday': 'امبارح', 'misc.overdue': 'متأخرة',
     'misc.due': 'تسليم {date}', 'misc.optional': 'اختياري', 'misc.streak': 'سلسلة',
-    'misc.noDate': 'من غير تاريخ', 'misc.loading': 'لحظة...'
+    'misc.noDate': 'من غير تاريخ', 'misc.loading': 'لحظة...',
+    'settings.journalLock': 'قفل اليوميات',
+    'settings.journalLockOn': 'مقفولة بكود من ٤ أرقام',
+    'settings.journalLockOff': 'مفتوحة، أي حد يمسك الموبايل يشوفها',
+    'jr.enable': 'فعّلي القفل', 'jr.change': 'تغيير الكود', 'jr.remove': 'إلغاء',
+    'jr.title': 'اليوميات مقفولة', 'jr.hint': 'اكتبي الكود السري عشان تفتحي',
+    'jr.del': 'مسح', 'jr.wrong': 'الكود غلط، جرّبي تاني', 'jr.opened': 'اتفتحت',
+    'jr.locked': 'اليوميات اتقفلت', 'jr.lockNow': 'اقفلي اليوميات',
+    'jr.setupTitle': 'كود سري لليوميات', 'jr.setupHint': 'اكتبي ٤ أرقام',
+    'jr.confirmHint': 'اكتبي نفس الأرقام تاني', 'jr.mismatch': 'الأرقام مش زي بعض، نبدأ من الأول',
+    'jr.changeTitle': 'تغيير الكود', 'jr.currentHint': 'اكتبي الكود الحالي',
+    'jr.removeTitle': 'إلغاء القفل', 'jr.removed': 'القفل اتلغى',
+    'jr.recoveryTitle': 'كود الاسترجاع',
+    'jr.recoveryBody': 'احفظي الكود ده في مكان آمن. لو نسيتي كود اليوميات، هو الطريقة الوحيدة تفتحيها من غير ما تمسحي حاجة.',
+    'jr.recoveryHint': 'الكود مش هيظهر تاني. صوريه أو انسخيه دلوقتي.',
+    'jr.copy': 'انسخي الكود', 'jr.copied': 'اتنسخ', 'jr.copyManual': 'مقدرتش أنسخ، اكتبيه بإيدك',
+    'jr.saved': 'حفظته', 'jr.forgot': 'نسيتي الكود؟',
+    'jr.forgotTitle': 'استرجاع اليوميات',
+    'jr.forgotBody': 'اكتبي كود الاسترجاع اللي ظهرلك وقت تفعيل القفل.',
+    'jr.recoveryLabel': 'كود الاسترجاع',
+    'jr.forgotHint': 'لو الكود مش معاكي، مفيش طريقة تانية تفتحي بيها اليوميات من غير ما تمسحي بيانات التطبيق.',
+    'jr.unlockBtn': 'افتحي', 'jr.recovered': 'اليوميات اتفتحت. غيّري الكود من الإعدادات.',
+    'jr.recoveryWrong': 'الكود غلط',
+    'jr.homeLocked': 'اليوميات مقفولة', 'jr.homeLockedHint': 'دوسي عشان تكتبي الكود',
+    'jr.note': 'ده بيمنع اللي مسك الموبايل بالغلط، مش حماية ضد حد فاهم في التقنية.'
+
   },
   en: {
     'brand.tag': 'Your life, your space, your story.',
@@ -1409,7 +1457,32 @@ var DICT = {
     'empty.addTask': 'Add a task',
     'misc.today': 'Today', 'misc.tomorrow': 'Tomorrow', 'misc.yesterday': 'Yesterday', 'misc.overdue': 'Overdue',
     'misc.due': 'Due {date}', 'misc.optional': 'optional', 'misc.streak': 'streak',
-    'misc.noDate': 'No date', 'misc.loading': 'One moment...'
+    'misc.noDate': 'No date', 'misc.loading': 'One moment...',
+    'settings.journalLock': 'Journal lock',
+    'settings.journalLockOn': 'Locked with a 4-digit PIN',
+    'settings.journalLockOff': 'Open, anyone with the phone can read it',
+    'jr.enable': 'Turn on lock', 'jr.change': 'Change PIN', 'jr.remove': 'Remove',
+    'jr.title': 'Journal is locked', 'jr.hint': 'Enter your PIN to open',
+    'jr.del': 'Delete', 'jr.wrong': 'Wrong PIN, try again', 'jr.opened': 'Unlocked',
+    'jr.locked': 'Journal locked', 'jr.lockNow': 'Lock the journal',
+    'jr.setupTitle': 'Journal PIN', 'jr.setupHint': 'Enter 4 digits',
+    'jr.confirmHint': 'Enter the same 4 digits again', 'jr.mismatch': 'The digits did not match. Starting over.',
+    'jr.changeTitle': 'Change PIN', 'jr.currentHint': 'Enter your current PIN',
+    'jr.removeTitle': 'Remove the lock', 'jr.removed': 'Lock removed',
+    'jr.recoveryTitle': 'Recovery code',
+    'jr.recoveryBody': 'Keep this code somewhere safe. If you forget your PIN, it is the only way back into the journal without erasing anything.',
+    'jr.recoveryHint': 'This code will not be shown again. Screenshot or copy it now.',
+    'jr.copy': 'Copy the code', 'jr.copied': 'Copied', 'jr.copyManual': 'Could not copy, write it down',
+    'jr.saved': 'Saved it', 'jr.forgot': 'Forgot the PIN?',
+    'jr.forgotTitle': 'Recover the journal',
+    'jr.forgotBody': 'Enter the recovery code you were given when you turned the lock on.',
+    'jr.recoveryLabel': 'Recovery code',
+    'jr.forgotHint': 'Without that code there is no other way into the journal short of erasing the app data.',
+    'jr.unlockBtn': 'Open', 'jr.recovered': 'Journal unlocked. Change the PIN in settings.',
+    'jr.recoveryWrong': 'Wrong code',
+    'jr.homeLocked': 'Journal is locked', 'jr.homeLockedHint': 'Tap to enter your PIN',
+    'jr.note': 'This keeps out someone who picked up the phone. It is not protection against someone technical.'
+
   }
 };
 var AR_PROMPTS = ['إيه إحساسك النهاردة؟', 'إيه اللي شاغل بالك؟', 'إنتي ممتنة لإيه؟', 'إيه اللي خلّاكي تبتسمي؟',
@@ -1492,7 +1565,7 @@ var DEFAULT_SETTINGS = { lang: 'ar', theme: 'light', name: 'ملك', createdOnce
 
 function blankDB() {
   return {
-    schema: 5, appVersion: '1.3.0',
+    schema: 5, appVersion: '1.4.0',
     createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
     settings: { lang: DEFAULT_SETTINGS.lang, theme: DEFAULT_SETTINGS.theme, name: DEFAULT_SETTINGS.name, createdOnce: true, weekStart: DEFAULT_SETTINGS.weekStart, currency: DEFAULT_SETTINGS.currency },
     tasks: [], journal: [], goals: [], habits: [], notes: [], events: [],
@@ -1881,7 +1954,10 @@ function renderHome() {
   }).join('') : '<p class="tiny muted">' + esc(t('home.noHabits')) + '</p>';
 
   var lastEntry = db.journal.slice().sort(function (a, b) { return (b.date || '') < (a.date || '') ? -1 : 1; })[0];
-  var journalCard = lastEntry ?
+  var journalCard = jrLocked() ?
+    '<div class="jrmini" data-act="goJournal" role="button" tabindex="0">' + icon('lock') +
+      '<div><b>' + esc(t('jr.homeLocked')) + '</b><span>' + esc(t('jr.homeLockedHint')) + '</span></div></div>'
+    : lastEntry ?
     '<div class="entry" data-act="editEntry" data-id="' + lastEntry.id + '" role="button" tabindex="0" style="width:100%;text-align:start;cursor:pointer">' +
       '<div class="date-col"><div class="d">' + esc((lastEntry.date || '').split('-')[2] || '') + '</div><div class="m">' + esc(fmtDate(lastEntry.date, { month: 'short' })) + '</div></div>' +
       '<div class="body"><h3>' + esc(txt(lastEntry, 'title') || t('journal.title')) + '</h3>' +
@@ -2003,6 +2079,7 @@ function renderJournalList() {
       : emptyState('search', t('tasks.none'), t('tasks.noneHint'), ''));
 }
 function renderJournal() {
+  if (jrLocked()) return renderJournalLock();
   return '<div class="wrap stack">' +
     '<div class="row" style="gap:9px">' +
       '<div class="search">' + icon('search') + '<input class="input" id="journalSearch" type="search" placeholder="' + esc(t('journal.search')) + '" value="' + esc(ui.journalQuery) + '" /></div>' +
@@ -2012,6 +2089,7 @@ function renderJournal() {
       '<button class="chip' + (!ui.journalFav ? ' active' : '') + '" data-act="journalAll" type="button">' + esc(t('journal.all')) + '</button>' +
       '<button class="chip' + (ui.journalFav ? ' active' : '') + '" data-act="journalFav" type="button">' + esc(t('journal.favorites')) + '</button>' +
     '</div>' +
+    (jrOn() ? '<div class="row" style="justify-content:flex-start"><button class="chip" data-act="journalLockNow" type="button">' + esc(t('jr.lockNow')) + '</button></div>' : '') +
     '<div class="stack" id="journalList"></div></div>';
 }
 /* ---------- goals ---------- */
@@ -2156,6 +2234,12 @@ function renderSettings() {
         }).join('') + '</select></div>' +
       '<div class="srow"><div class="txt"><b>' + esc(t('settings.name')) + '</b><span>' + esc(t('settings.nameHint')) + '</span></div>' +
         '<input class="input" id="nameInput" value="' + esc(db.settings.name || '') + '" style="max-width:150px;min-height:40px;font-size:14px" /></div>' +
+      '<div class="srow"><div class="txt"><b>' + esc(t('settings.journalLock')) + '</b><span>' + esc(jrOn() ? t('settings.journalLockOn') : t('settings.journalLockOff')) + '</span></div>' +
+        (jrOn()
+          ? '<div class="row" style="gap:6px"><button class="btn sm" data-act="journalChange" type="button">' + esc(t('jr.change')) + '</button>' +
+            '<button class="btn sm ghost" data-act="journalRemove" type="button">' + esc(t('jr.remove')) + '</button></div>'
+          : '<button class="btn sm primary" data-act="journalSetup" type="button">' + icon('lock') + esc(t('jr.enable')) + '</button>') +
+      '</div>' +
     '</div>' +
     '<div class="card">' +
       '<div class="eyebrow" style="margin-bottom:6px">' + esc(t('settings.data')) + '</div>' +
@@ -3990,6 +4074,269 @@ function renderStats() {
 
   return '<div class="wrap stack">' + summary + tasksChart + habitsCard + moodCard + moneyCard + goalsCard + '</div>';
 }
+
+/* ============================================================
+   Journal lock — 4-digit PIN on اليوميات only
+   ============================================================ */
+var JR_LEN = 4;
+var jrUnlocked = false, jrBuf = '', jrErr = '', jrHiddenAt = 0;
+var jrSetup = null, jrSheetState = null, jrRecoveryCode = '';
+
+function jrCfg() {
+  var c = (db.settings || {}).journalLock;
+  return (c && c.on && c.hash) ? c : null;
+}
+function jrOn() { return !!jrCfg(); }
+function jrLocked() { return jrOn() && !jrUnlocked; }
+function jrReset() { jrBuf = ''; jrErr = ''; }
+
+function jrRand(n) {
+  var chars = 'abcdefghijkmnpqrstuvwxyz23456789', out = '';
+  try {
+    var b = new Uint8Array(n);
+    (window.crypto || window.msCrypto).getRandomValues(b);
+    for (var i = 0; i < n; i++) out += chars[b[i] % chars.length];
+  } catch (e) {
+    for (var j = 0; j < n; j++) out += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return out;
+}
+function jrWeak(str) {
+  var h1 = 0x811c9dc5, h2 = 0x1000193;
+  for (var i = 0; i < str.length; i++) {
+    var c = str.charCodeAt(i);
+    h1 = ((h1 ^ c) * 16777619) >>> 0;
+    h2 = (((h2 << 5) + h2 + c)) >>> 0;
+  }
+  return ('0000000' + h1.toString(16)).slice(-8) + ('0000000' + h2.toString(16)).slice(-8);
+}
+function jrHash(str) {
+  var c = window.crypto;
+  if (c && c.subtle && window.TextEncoder && window.isSecureContext !== false) {
+    try {
+      return c.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
+        var v = new Uint8Array(buf), out = '';
+        for (var i = 0; i < v.length; i++) out += ('0' + v[i].toString(16)).slice(-2);
+        return 's:' + out;
+      }).catch(function () { return 'w:' + jrWeak(str); });
+    } catch (e) { /* fall through to weak hash */ }
+  }
+  return Promise.resolve('w:' + jrWeak(str));
+}
+function jrCheckPin(pin) {
+  var c = jrCfg();
+  if (!c) return Promise.resolve(true);
+  return jrHash(c.salt + '|' + pin).then(function (h) { return h === c.hash; });
+}
+function jrCheckRecovery(code) {
+  var c = jrCfg();
+  if (!c || !c.rhash) return Promise.resolve(false);
+  return jrHash(c.rsalt + '|' + String(code || '').trim().toLowerCase()).then(function (h) { return h === c.rhash; });
+}
+function jrStore(pin, recovery) {
+  var salt = jrRand(12), rsalt = jrRand(12);
+  return Promise.all([jrHash(salt + '|' + pin), jrHash(rsalt + '|' + recovery)]).then(function (h) {
+    db.settings.journalLock = { on: true, salt: salt, hash: h[0], rsalt: rsalt, rhash: h[1], setAt: new Date().toISOString() };
+    save();
+    jrUnlocked = true;
+    jrReset();
+  });
+}
+function jrClear() {
+  delete db.settings.journalLock;
+  save();
+  jrUnlocked = false;
+  jrReset();
+}
+function jrLockNow() { jrUnlocked = false; jrReset(); render(); toast(t('jr.locked')); }
+
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) { jrHiddenAt = Date.now(); return; }
+  if (jrOn() && jrUnlocked && jrHiddenAt && (Date.now() - jrHiddenAt) > 120000) {
+    jrUnlocked = false; jrReset();
+    if (ui.route === 'journal') render();
+  }
+  jrHiddenAt = 0;
+});
+
+function jrKeys(act) {
+  var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'];
+  return '<div class="pinkeys">' + keys.map(function (k) {
+    if (!k) return '<span></span>';
+    if (k === 'del') return '<button class="pinkey del" data-act="' + act + '" data-k="del" type="button" aria-label="' + esc(t('jr.del')) + '">' + icon('x') + '</button>';
+    return '<button class="pinkey" data-act="' + act + '" data-k="' + k + '" type="button">' + k + '</button>';
+  }).join('') + '</div>';
+}
+function jrPad() {
+  var dots = '';
+  for (var i = 0; i < JR_LEN; i++) dots += '<i class="' + (jrBuf.length > i ? 'on' : '') + '"></i>';
+  return '<div class="pindots" aria-hidden="true">' + dots + '</div>' +
+    (jrErr ? '<div class="jrerr">' + esc(jrErr) + '</div>' : '') + jrKeys('pinKey');
+}
+function jrRefresh() {
+  var host = byId('jrPad');
+  if (host) host.innerHTML = jrPad();
+}
+function jrPress(k) {
+  if (k === 'del') { jrBuf = jrBuf.slice(0, -1); jrErr = ''; jrRefresh(); return; }
+  if (jrBuf.length >= JR_LEN) return;
+  jrBuf += k; jrErr = '';
+  if (jrBuf.length === JR_LEN) {
+    var pin = jrBuf;
+    jrCheckPin(pin).then(function (ok) {
+      if (ok) { jrUnlocked = true; jrReset(); render(); toast(t('jr.opened')); }
+      else { jrBuf = ''; jrErr = t('jr.wrong'); jrRefresh(); }
+    });
+  } else jrRefresh();
+}
+function renderJournalLock() {
+  return '<div class="wrap"><div class="card jrlock">' +
+    '<div class="jricon">' + icon('lock') + '</div>' +
+    '<h3>' + esc(t('jr.title')) + '</h3>' +
+    '<div class="jrsub">' + esc(t('jr.hint')) + '</div>' +
+    '<div id="jrPad">' + jrPad() + '</div>' +
+    '<button class="btn ghost sm" data-act="journalForget" type="button" style="margin-top:14px">' + esc(t('jr.forgot')) + '</button>' +
+    '<div class="jrnote">' + esc(t('jr.note')) + '</div>' +
+    '</div></div>';
+}
+
+/* ---- keypad inside a sheet ---- */
+function jrSheetPad() {
+  var s = jrSheetState || { buf: '', err: '' };
+  var dots = '';
+  for (var i = 0; i < JR_LEN; i++) dots += '<i class="' + (s.buf.length > i ? 'on' : '') + '"></i>';
+  return '<div class="pindots" aria-hidden="true">' + dots + '</div>' +
+    (s.err ? '<div class="jrerr">' + esc(s.err) + '</div>' : '') + jrKeys('pinKeySheet');
+}
+function jrSheetRedraw() {
+  var w = byId('jrPadWrap');
+  if (w) w.innerHTML = jrSheetPad();
+}
+function jrSheetError(msg) {
+  if (!jrSheetState) return;
+  jrSheetState.err = msg; jrSheetState.buf = ''; jrSheetRedraw();
+}
+function jrSheetHint(txt) {
+  var h = byId('jrPadHint');
+  if (h) h.textContent = txt;
+}
+function jrSheetOpen(title, hint, onDone) {
+  jrSheetState = { buf: '', err: '', onDone: onDone };
+  openSheet(title,
+    '<p class="tiny muted" id="jrPadHint" style="text-align:center;margin-bottom:2px">' + esc(hint) + '</p>' +
+    '<div id="jrPadWrap">' + jrSheetPad() + '</div>',
+    '<button class="btn ghost" data-act="sheetClose" type="button">' + esc(t('btn.cancel')) + '</button>');
+}
+function jrSheetPress(k) {
+  if (!jrSheetState) return;
+  if (k === 'del') { jrSheetState.buf = jrSheetState.buf.slice(0, -1); jrSheetState.err = ''; jrSheetRedraw(); return; }
+  if (jrSheetState.buf.length >= JR_LEN) return;
+  jrSheetState.buf += k; jrSheetState.err = '';
+  if (jrSheetState.buf.length === JR_LEN) {
+    var pin = jrSheetState.buf;
+    jrSheetState.buf = '';
+    jrSheetState.onDone(pin);
+  } else jrSheetRedraw();
+}
+
+/* ---- flows ---- */
+function jrSetupSheet() {
+  jrSetup = { step: 'new', pin: '' };
+  jrSheetOpen(t('jr.setupTitle'), t('jr.setupHint'), jrSetupStep);
+}
+function jrSetupStep(pin) {
+  if (!jrSetup) jrSetup = { step: 'new', pin: '' };
+  if (jrSetup.step === 'new') {
+    jrSetup.pin = pin; jrSetup.step = 'confirm';
+    jrSheetHint(t('jr.confirmHint'));
+    jrSheetRedraw();
+    return;
+  }
+  if (pin !== jrSetup.pin) {
+    jrSetup = { step: 'new', pin: '' };
+    jrSheetHint(t('jr.setupHint'));
+    jrSheetError(t('jr.mismatch'));
+    return;
+  }
+  var rec = jrRand(8);
+  jrStore(pin, rec).then(function () {
+    closeSheet();
+    jrRecoveryCode = rec;
+    jrSetup = null;
+    render();
+    jrRecoverySheet(rec);
+  });
+}
+function jrRecoverySheet(code) {
+  openSheet(t('jr.recoveryTitle'),
+    '<p style="font-size:13.5px;line-height:1.8">' + esc(t('jr.recoveryBody')) + '</p>' +
+    '<div class="jrrec" id="jrRecBox">' + esc(code) + '</div>' +
+    '<p class="tiny muted" style="line-height:1.75;margin-top:8px">' + esc(t('jr.recoveryHint')) + '</p>',
+    '<button class="btn primary" data-act="copyRecovery" type="button">' + esc(t('jr.copy')) + '</button>' +
+    '<button class="btn ghost" data-act="sheetClose" type="button">' + esc(t('jr.saved')) + '</button>');
+}
+function jrCopyCode() {
+  var box = byId('jrRecBox');
+  var code = jrRecoveryCode || (box ? box.textContent : '');
+  var done = function () { toast(t('jr.copied')); };
+  var fallback = function () {
+    var ta = document.createElement('textarea');
+    ta.value = code; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-100px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast(t('jr.copyManual')); }
+    document.body.removeChild(ta);
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, fallback);
+      return;
+    }
+  } catch (e) { /* fall through */ }
+  fallback();
+}
+function jrChangeSheet() {
+  jrSheetOpen(t('jr.changeTitle'), t('jr.currentHint'), function (pin) {
+    jrCheckPin(pin).then(function (ok) {
+      if (!ok) { jrSheetError(t('jr.wrong')); return; }
+      closeSheet();
+      jrSetupSheet();
+    });
+  });
+}
+function jrRemoveSheet() {
+  jrSheetOpen(t('jr.removeTitle'), t('jr.currentHint'), function (pin) {
+    jrCheckPin(pin).then(function (ok) {
+      if (!ok) { jrSheetError(t('jr.wrong')); return; }
+      closeSheet();
+      jrClear();
+      render();
+      toast(t('jr.removed'));
+    });
+  });
+}
+function jrForgotSheet() {
+  openSheet(t('jr.forgotTitle'),
+    '<p style="font-size:13.5px;line-height:1.8">' + esc(t('jr.forgotBody')) + '</p>' +
+    '<div class="field" style="margin-top:12px"><label for="jrRecInput">' + esc(t('jr.recoveryLabel')) + '</label>' +
+    '<input class="input" id="jrRecInput" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="xxxxxxxx" /></div>' +
+    '<p class="tiny muted" style="line-height:1.75;margin-top:8px">' + esc(t('jr.forgotHint')) + '</p>',
+    '<button class="btn ghost" data-act="sheetClose" type="button">' + esc(t('btn.cancel')) + '</button>' +
+    '<button class="btn primary" data-act="jrRecoverySubmit" type="button">' + esc(t('jr.unlockBtn')) + '</button>');
+}
+function jrRecoverySubmit() {
+  var inp = byId('jrRecInput');
+  var code = inp ? inp.value : '';
+  jrCheckRecovery(code).then(function (ok) {
+    if (ok) {
+      jrUnlocked = true; jrReset(); closeSheet(); render(); toast(t('jr.recovered'));
+    } else {
+      toast(t('jr.recoveryWrong'));
+      if (inp) { inp.value = ''; try { inp.focus(); } catch (e) {} }
+    }
+  });
+}
+
 /* ---------- sheets & dialogs ---------- */
 var sheetEl = null;
 function closeSheet() {
@@ -4287,6 +4634,9 @@ function handleAct(act, el) {
   if (handleMoodAct(act, el)) return;
   if (handleRoutineAct(act, el)) return;
   if (handleBoardAct(act, el)) return;
+  if (jrLocked() && (act === 'newEntry' || act === 'editEntry' || act === 'delEntry' || act === 'favEntry' || act === 'journalAll' || act === 'journalFav')) {
+    closeSheet(); go('journal'); return;
+  }
   switch (act) {
     case 'nav': go(el.getAttribute('data-route')); break;
     case 'goTasks': ui.taskFilter = 'all'; go('tasks'); break;
@@ -4358,6 +4708,15 @@ function handleAct(act, el) {
     }
     case 'journalAll': ui.journalFav = false; render(); break;
     case 'journalFav': ui.journalFav = true; render(); break;
+    case 'pinKey': jrPress(el.getAttribute('data-k')); break;
+    case 'pinKeySheet': jrSheetPress(el.getAttribute('data-k')); break;
+    case 'journalLockNow': jrLockNow(); break;
+    case 'journalSetup': jrSetupSheet(); break;
+    case 'journalChange': jrChangeSheet(); break;
+    case 'journalRemove': jrRemoveSheet(); break;
+    case 'journalForget': jrForgotSheet(); break;
+    case 'jrRecoverySubmit': jrRecoverySubmit(); break;
+    case 'copyRecovery': jrCopyCode(); break;
     case 'newGoal': closeSheet(); goalForm(null); break;
     case 'editGoal': goalForm(findGoal(id)); break;
     case 'delGoal': {
