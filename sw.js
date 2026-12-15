@@ -1,5 +1,5 @@
 /* My Space — offline shell */
-const CACHE = 'my-space-v1';
+const CACHE = 'my-space-v2';
 const ASSETS = [
   './',
   './index.html',
