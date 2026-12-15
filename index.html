@@ -1905,7 +1905,7 @@ function renderChrome() {
   byId('btnTheme').innerHTML = icon(db.settings.theme === 'dark' ? 'sun' : 'moon');
   byId('btnSettings').innerHTML = icon('gear');
   byId('langBadge').textContent = l === 'ar' ? 'EN' : 'ع';
-  byId('fab').classList.toggle('hidden', ui.route === 'settings');
+  byId('fab').classList.toggle('hidden', ui.route === 'settings' || (ui.route === 'journal' && jrLocked()));
 }
 
 /* ---------- home ---------- */
